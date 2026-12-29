@@ -1,0 +1,6 @@
+{
+  "name": "CALC-OS",
+  "description": "Launcher dan lockscreen mobile retro bertema layar kalkulator LCD monochrome yang sangat ringan untuk HP entry-level.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

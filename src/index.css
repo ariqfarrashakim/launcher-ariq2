@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-lcd: var(--bg);
+  --color-lcd-bg: var(--bg);
+  --color-lcd-alt: var(--bg-alt);
+  --color-lcd-fg: var(--fg);
+}
+
+:root,
+[data-theme="lcd"] {
+  --bg: #c5ccb8;
+  --fg: #1b2217;
+  --bg-alt: #b7bfa8;
+  --grid-line: rgba(27, 34, 23, 0.085);
+  --desk-bg: #262922;
+  --frame-border: #1b2217;
+}
+
+[data-theme="mono"] {
+  --bg: #111111;
+  --fg: #e8e8e8;
+  --bg-alt: #1b1b1b;
+  --grid-line: rgba(232, 232, 232, 0.065);
+  --desk-bg: #050505;
+  --frame-border: #e8e8e8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: var(--desk-bg);
+    color: var(--fg);
+    font-family: "VT323", "Courier New", Courier, monospace;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-numeric: tabular-nums;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  input {
+    font-family: inherit;
+    color: inherit;
+  }
+}
+
+.calc-shell {
+  width: 100%;
+  max-width: 400px;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--bg);
+  color: var(--fg);
+  border-left: 2px solid var(--frame-border);
+  border-right: 2px solid var(--frame-border);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (max-width: 404px) {
+  .calc-shell {
+    border-left: none;
+    border-right: none;
+  }
+}
+
+@media (min-width: 460px) and (min-height: 760px) {
+  .calc-viewport {
+    padding: 16px 0;
+  }
+
+  .calc-shell {
+    height: calc(100dvh - 32px);
+    max-height: 820px;
+    border: 3px solid var(--frame-border);
+  }
+}
+
+/* Pure CSS LCD Pixel Grid Overlay — zero images, zero blur */
+.lcd-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Retro calculator keypad button: instant color inversion on press */
+.calc-key {
+  background-color: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--fg);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: none;
+}
+
+.calc-key:focus-visible {
+  outline: 2px dashed var(--fg);
+  outline-offset: -5px;
+}
+
+@media (hover: hover) {
+  .calc-key:hover {
+    background-color: var(--bg-alt);
+  }
+}
+
+.calc-key:active,
+.calc-key[data-pressed="true"] {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+/* Inverted variant for primary emphasis keys */
+.calc-key-inv {
+  background-color: var(--fg);
+  color: var(--bg);
+  border: 2px solid var(--fg);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: none;
+}
+
+.calc-key-inv:focus-visible {
+  outline: 2px dashed var(--bg);
+  outline-offset: -5px;
+}
+
+.calc-key-inv:active {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* Lightweight scrollable app drawer list */
+.lcd-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fg) var(--bg);
+}
+
+.lcd-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lcd-scroll::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-left: 1px solid var(--fg);
+}
+
+.lcd-scroll::-webkit-scrollbar-thumb {
+  background: var(--fg);
+}
+
+/* Crisp retro input */
+.calc-input {
+  background-color: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--fg);
+  outline: none;
+}
+
+.calc-input::placeholder {
+  color: var(--fg);
+  opacity: 0.55;
+}
+
+.calc-input:focus {
+  background-color: var(--bg-alt);
+}

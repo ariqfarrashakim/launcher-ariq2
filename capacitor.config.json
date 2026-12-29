@@ -1,0 +1,8 @@
+{
+  "appId": "com.calcos.launcher",
+  "appName": "CALC-OS",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#c5ccb8"
+  }
+}
